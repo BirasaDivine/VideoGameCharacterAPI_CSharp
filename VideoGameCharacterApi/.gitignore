@@ -1,0 +1,33 @@
+# Build results
+bin/
+obj/
+
+# VS Code
+.vscode/
+
+# User-specific files
+*.user
+*.suo
+
+# Rider/Visual Studio
+.vs/
+*.userosscache
+*.sln.docstates
+
+# Database files (if using SQLite/LocalDB locally)
+*.mdf
+*.ldf
+*.db
+
+# Environment/secrets
+appsettings.Development.json
+appsettings.Local.json
+*.env
+
+# NuGet packages
+*.nupkg
+packages/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
