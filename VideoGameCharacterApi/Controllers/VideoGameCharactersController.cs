@@ -1,18 +1,23 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using VideoGameCharacterApi.Models;
+using VideoGameCharacterApi.Services;
 namespace VideoGameCharacterApi.Controllers;
 
 
 
 [Route("api/[controller]")]
 [ApiController]
-public class VideoGameCharactersController : ControllerBase
+public class VideoGameCharactersController(IVideoGameCharacterService service) : ControllerBase
 {
-    static List<Character> characters = new List<Character>
-    {
-        new Models.Character{Id=1 , Name= "Mario" , Game= "Super Mario Bros" , Role="Protagonist"},
-        new Models.Character{Id=2 , Name= "Link" , Game= "The Legend of Zelda" , Role="Protagonist"},
-    };
+    
     [HttpGet]
-    public async Task<ActionResult<List<Character>>> GetCharacters() => await Task.FromResult(Ok(characters));
+    public async Task<ActionResult<List<Character>>> GetCharacters() => Ok(await service.GetAllCharactersAsync());
+
+    [HttpGet("{id}")]
+    public async Task<ActionResult<List<Character>>> GetCharacter(int id)
+    {
+        var character = await service.GetCharacterByIdAsync(id);
+        return character is null ? NotFound ("Character with the given Id was not found") : Ok (character);
+        
+    }
 }
