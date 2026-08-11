@@ -1,13 +1,14 @@
+using VideoGameCharacterApi.Dtos;
 using VideoGameCharacterApi.Models;
 
 namespace VideoGameCharacterApi.Services;
 
 public interface IVideoGameCharacterService
 {
-    Task<List<Character>> GetAllCharactersAsync();
-    Task <Character?> GetCharacterByIdAsync(int Id);
-    Task <Character> AddCharacterAsync(Character character);
-    Task <bool> UpdateCharacterAsync(int id , Character character);
+    Task<List<CharacterResponse>> GetAllCharactersAsync();
+    Task <CharacterResponse?> GetCharacterByIdAsync(int Id);
+    Task <CharacterResponse> AddCharacterAsync(CreateCharacterRequest character);
+    Task <bool> UpdateCharacterAsync(int id , UpdateCharacterRequest character);
     Task<bool> DeleteCharacterAsync(int id);
     
     
