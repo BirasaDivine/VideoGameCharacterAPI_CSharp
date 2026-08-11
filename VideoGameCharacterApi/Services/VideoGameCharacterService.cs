@@ -1,8 +1,10 @@
+using Microsoft.EntityFrameworkCore;
+using VideoGameCharacterApi.Data;
 using VideoGameCharacterApi.Models;
 
 namespace VideoGameCharacterApi.Services;
 
-public class VideoGameCharacterService : IVideoGameCharacterService
+public class VideoGameCharacterService(AppDbContext context) : IVideoGameCharacterService
 {
     static List<Character> characters = new List<Character>
     {
@@ -18,11 +20,11 @@ public class VideoGameCharacterService : IVideoGameCharacterService
         throw new NotImplementedException();
     }
     public async Task<List<Character>> GetAllCharactersAsync()
-        => await Task.FromResult(characters);
+        => await context.Characters.ToListAsync();
     public async Task<Character?> GetCharacterByIdAsync(int id )
     {
-         var result = characters.FirstOrDefault(c => c.Id ==id);
-         return await Task.FromResult(result);
+         var result =  await context.Characters.FindAsync(id);
+         return result;
     }
     public Task<bool> UpdateCharacterAsync(int id ,Character character)
     {
