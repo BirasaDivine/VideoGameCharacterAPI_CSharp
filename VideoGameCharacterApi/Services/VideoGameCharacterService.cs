@@ -17,14 +17,14 @@ public class VideoGameCharacterService : IVideoGameCharacterService
     {
         throw new NotImplementedException();
     }
-    public async Task<List<Character>> GetAllCharacterAsync()
+    public async Task<List<Character>> GetAllCharactersAsync()
         => await Task.FromResult(characters);
     public async Task<Character?> GetCharacterByIdAsync(int id )
     {
          var result = characters.FirstOrDefault(c => c.Id ==id);
          return await Task.FromResult(result);
     }
-    public Task<Character> UpdateCharacterAsync(int id ,Character character)
+    public Task<bool> UpdateCharacterAsync(int id ,Character character)
     {
         throw new NotImplementedException();
     }
